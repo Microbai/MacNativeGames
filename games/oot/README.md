@@ -51,6 +51,7 @@ Key **1** opens the settings panel. The first page:
 - **Quality profile**, changed while the game runs: handheld (the default) or docked. The game's own handheld profile draws less vegetation; the resolution stays the one chosen above.
 - **Frame lock**: 30 (the default), off, 40, 45, 60, 72, 90, 120.
 - **Frame interpolation (MetalFX)**: 30+30, 40+40, 50+50, 60+60 or uncapped. On a 100 Hz display, 50+50 adds one frame between every two game frames. Choosing it turns the frame lock off.
+  - To try reducing trails around the fairy during camera turns, launch with `OOT_MFX_HALO=1` (Mac, off by default). Use 1920×1080 upscaled to 3840×2160, SDR and MetalFX frame interpolation. This adds one compute pass on turns over 0.5° per game frame. It uses the current wing pose at the estimated halfway position, so the wings still beat at the game's frame rate. Only the generated frame can change. The pass skips UI pixels, VR and turns without a usable pair of frames.
 
 `defaults write org.macnativegames.oot TOTK_OPERATION_MODE handheld` starts the game in handheld mode with the handheld controller, whatever the quality profile row saved; `defaults delete org.macnativegames.oot TOTK_OPERATION_MODE` removes it. The environment variable of the same name wins.
 

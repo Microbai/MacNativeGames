@@ -24,6 +24,10 @@ OOT_CHEAT_SRC := ../totk/runtime/cheat_vm.c
 OOT_CHEAT_HEADERS := ../totk/runtime/cheat_vm.h ../totk/runtime/cheats.c ../totk/runtime/cheat_names_zh.h ../totk/runtime/cheats_mng.h
 
 GFX_SRC := $(wildcard third_party/d2r_gfx/gfx/nvn/*.c third_party/d2r_gfx/gfx/nvn/*.m third_party/d2r_gfx/gfx/nvn/*.S third_party/d2r_gfx/gfx/tex/*.c third_party/d2r_gfx/gfx/tex/*.m zeldaVR/gfx/*.c zeldaVR/gfx/*.m)
+# Compile the existing interpolator once, with Ocarina's optional Mac post-pass in the same translation unit.
+OOT_MFX := third_party/d2r_gfx/gfx/nvn/totk_mfx.m
+GFX_SRC := $(filter-out $(OOT_MFX),$(GFX_SRC)) app/oot_mfx.m
+$(OUT)/obj/app/oot_mfx.m.o: $(OOT_MFX) app/oot_halo.h
 GFX_OBJECTS := $(addprefix $(OUT)/obj/,$(addsuffix .o,$(GFX_SRC)))
 GFX_HEADERS := $(wildcard runtime/oot_prompt_hud.h runtime/oot_prompt_page.h runtime/input_prompts.h runtime/prompt_bindings.h runtime/keyboard_map.h runtime/controller_map.h third_party/d2r_gfx/gfx/nvn/*.h third_party/d2r_gfx/gfx/nvn/*.inc third_party/d2r_gfx/gfx/nvn/include/*.h third_party/d2r_gfx/host/*.h third_party/smaa/*.h zeldaVR/gfx/*.h zeldaVR/runtime/*.h)
 GFX_FLAGS := -std=gnu11 -Wno-error -Wno-unused-function -Wno-unused-parameter -fobjc-arc -Ithird_party/d2r_gfx/gfx/nvn/include -Iruntime -I../../shared/runtime $(GAME_DEFINE) -DGAME_NS2=1
